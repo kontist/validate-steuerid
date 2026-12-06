@@ -12,7 +12,7 @@ const getTail = (arr: number[]) => {
 }
 
 const getNumOccurrencesMap = (arr: number[]) => {
-  const map = {};
+  const map: Record<string, number> = {};
   arr.forEach((num: number) => {
     if (!(num in map)) {
       map[num] = 1;
@@ -23,8 +23,8 @@ const getNumOccurrencesMap = (arr: number[]) => {
   return map;
 }
 
-const groupByNumOfOccurrences = (map: Object) => {
-  const result = {};
+const groupByNumOfOccurrences = (map: Record<string, number>) => {
+  const result: Record<string, string[]> = {};
   for (const key in map) {
     const numOfOccurrence = map[key];
     if (result[numOfOccurrence] === undefined) {
@@ -36,7 +36,7 @@ const groupByNumOfOccurrences = (map: Object) => {
   return result;
 }
 
-const checkConstraints = (groupedByOccurrences = {}, length: number) => {
+const checkConstraints = (groupedByOccurrences: Record<string, string[]> = {}, length: number) => {
   // there are always digits which do not repeat
   if (!('1' in groupedByOccurrences)) {
     return false;
